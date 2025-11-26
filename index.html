@@ -1,40 +1,187 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lista de tarefas</title>
+    <style>
+      body
+      .concluir{
+        
+        text-decoration: line-through;
+        opacity: 0.5;
+        
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+#novaTarefa {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#novaTarefa input {
+    padding: 10px;
+    width: 250px;
+    font-size: 16px;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+    outline: none;
+}
+
+#novaTarefa button {
+    margin-top: 10px;
+    padding: 10px 18px;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    background: #4CAF50;
+    color: white;
+    cursor: pointer;
+}
+
+#novaTarefa button:hover {
+    background: #45a049;
+}
+
+/* Lista */
+ol#minhaLista {
+    max-width: 500px;
+    margin: 0 auto;
+    padding-left: 20px;
+}
+
+li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+li span {
+    font-size: 18px;
+}
+
+/* Área dos botões */
+li div {
+    display: flex;
+    gap: 10px;
+}
+
+li button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* Botão concluir */
+li button:first-child {
+    background: #2196F3;
+    color: white;
+}
+
+li button:first-child:hover {
+    background: #1e88e5;
+}
+
+/* Botão excluir */
+li button:last-child {
+    background: #f44336;
+    color: white;
+}
+
+li button:last-child:hover {
+    background: #e53935;
+}
+
+/* Estilo quando concluída */
+.concluida span {
+  opacity: 0.5;
+  color: #2196F3;
+  position: relative;
+}
+
+.concluida span::before {
+  content: "✔️ ";
+  color: #2196F3;
+  font-weight: bold;
+
+}
+
+
+      
+    </style>
 </head>
 
 <body>
-    <h1>lista de tarefas</h1>
-    <div id="novaTarefa"> 
-      <input id="adicionarTarefa" 
-      placeholder="Escreva sua nova tarefa" 
-      type="text"/>
-      <button id="botaoTarefa">Adicionar Tarefa</button>
+    <h1>Lista de tarefas</h1>
+    <div id="novaTarefa">
+    <input id="adicionarTarefa" placeholder="Escreva sua nova tarefa" type="text"><br>
+    <br>
+    <button id="botaoTarefa">Adicionar Tarefa</button>
     </div>
-    <ul id="minhaLista"></ul>
+    <ol id="minhaLista"></ol>
     <script>
-      const adicionarTarefa = document.getElementById
-      ("adicionarTarefa");
-      const minhaLista = document.getElementById
-      ("minhaLista");
-      const botaoTarefa = document.getElementById
-      ("botaoTarefa");
+        const adicionarTarefa = document.getElementById("adicionarTarefa");
+        const minhaLista = document.getElementById("minhaLista");
+        const botaoTarefa = document.getElementById("botaoTarefa");
 
-      function adicionarTarefa(){
-        const texto = adicionarTarefa.value.trim();
-        if(texto===""){
-          alert("Digite uma tarefa")
-          return;
-        }
+        function criarTarefa(){
+            const texto = adicionarTarefa.value.trim();
+            if(texto===""){
+                alert("Digite uma tarefa!");
+                return;
+            }
+        
+        const li = document.createElement('li');
+        li.textContent=texto;
+        const area = document.createElement('div');
+        area.className = area;
 
-      }
-      const li = document.createElement('li');
-      li.textContext=texto;
-      const  area = document.createElement('div');
-      area.className = area;
+        const btnConcluir = document.createElement('button');
+        btnConcluir.textContent='Concluir';
+        btnConcluir.addEventListener('click',function(){
+            li.classList.toggle('concluida');
+        });
+        const btnRemover = document.createElement('button');
+        btnRemover.textContent='Excluir';
+        btnRemover.addEventListener('click',function(){
+            minhaLista.removeChild(li);
+        });
+        area.appendChild(btnConcluir);
+        area.appendChild(btnRemover);
+
+        const spanTexto = document.createElement('span');
+        spanTexto.textContent=texto;
+        li.textContent="";
+        li.appendChild(spanTexto);
+        li.appendChild(area);
+        minhaLista.appendChild(li);
+
+        adicionarTarefa.value="";
+        adicionarTarefa.focus();
+    }
+        botaoTarefa.addEventListener('click',criarTarefa);
+        adicionarTarefa,addEventListener('keydown', function(e){
+          if(e.key==='Enter')
+          criarTarefa();
+        });
+
+
     </script>
 </body>
 
